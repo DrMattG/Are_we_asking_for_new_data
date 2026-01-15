@@ -55,7 +55,7 @@ toks <- tokens(
 sw <- unique(c(stopwords("no"), stopwords("en")))
 toks <- tokens_remove(toks, sw)
 
-toks <- tokens_ngrams(toks, n = 1:2)
+#toks <- tokens_ngrams(toks, n = 1:2) # Bigrams?? Might be better but need to adjust theme names
 
 dfm_mat <- dfm(toks) %>%
   dfm_trim(min_termfreq = 3)          # trim rare terms to stabilise clustering
@@ -99,18 +99,18 @@ labels %>%
   summarise(top_terms = paste(term, collapse = ", "), .groups = "drop") %>%
   arrange(cluster)
 
-# Create a lookup you can edit after you inspect `labels`
+
 theme_lookup <- tibble(
   theme_cluster = factor(1:k),
   theme = c(
-    "Climate–nature interactions & cumulative impacts",
-    "Pollution, chemicals & plastics",
-    "Governance, policy instruments & behaviour",
-    "Nature status & mapping",
-    "Circular economy & waste",
-    "Arctic/Svalbard & protected areas",
-    "Monitoring methods & technology",
-    "Climate mitigation measures"
+    "Invasive and anadromous species impacts",
+    "Invasive species management and biodiversity impacts",
+    "Management measures and policy instruments for biodiversity and climate",
+    "Land-use impacts on terrestrial biodiversity",
+    "Climate mitigation technologies (CCS and carbon removal)",
+    "Circular economy, waste, and material flows",
+    "Nature-based recreation and human well-being",
+    "Acute pollution events and long-term environmental impacts"
   )
 )
 
@@ -176,10 +176,17 @@ dat %>%
   labs(
     x = "Synthesis readiness",
     y = NULL,
-    title = "Synthesis readiness of environmental knowledge-need themes",
-    subtitle = "Derived from text clustering and explicit rule-based readiness criteria"
-  ) +
+    title = "Synthesis readiness of environmental knowledge-need themes" ) +
   theme_minimal(base_size = 12)
+
+
+
+id_theme_lookup <- dat %>%
+  select(id, theme) %>%
+  arrange(theme, id)
+
+id_theme_lookup
+
 
 ## sensitivity of k
 
