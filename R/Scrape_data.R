@@ -45,4 +45,4 @@ scrape_one <- function(id) {
 dat <- map_dfr(1:119, scrape_one)
 
 
-write.csv(dat, "miljodir_kunnskapsbehov_1_119.csv")
+write.csv(dat, "data/miljodir_kunnskapsbehov_1_119.csv")
