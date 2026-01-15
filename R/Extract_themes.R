@@ -175,9 +175,20 @@ dat %>%
   scale_size_continuous(name = "Count") +
   labs(
     x = "Synthesis readiness",
-    y = NULL,
-    title = "Synthesis readiness of environmental knowledge-need themes" ) +
+    y = NULL)+
+    #title = "Synthesis readiness of environmental knowledge-need themes" ) +
   theme_minimal(base_size = 12)
+
+
+ggsave(
+  filename = "plots/Figure_1_synthesis_readiness_matrix.png",
+  plot = last_plot(),
+  width = 180,      # full-page width
+  height = 130,     # adjust for number of themes
+  units = "mm",
+  dpi = 300,
+  bg = "white"
+)
 
 
 
@@ -205,4 +216,15 @@ summarise_k <- function(k) {
 
 map_dfr(c(7, 8, 9), summarise_k)
 
+table_s1 <- dat %>%
+  transmute(
+    id,
+    title = need_title,
+    url,
+    theme,
+    synthesis_readiness = synthesis_ready,
+    synthesis_score = if ("synthesis_score" %in% names(dat)) synthesis_score else NA_integer_
+  ) %>%
+  arrange(theme, desc(synthesis_score), id)
 
+write_csv(table_s1, "Table_S1_knowledge_needs_theme_readiness.csv")
